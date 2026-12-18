@@ -16,29 +16,30 @@ if not SECRET_KEY:
 default_hosts = ["localhost", "127.0.0.1", "[::1]"]
 if ON_VERCEL:
     default_hosts.append("krishbhattarai.vercel.app")
-    for variable in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
-        host = os.environ.get(variable, "").strip()
-        if host and host.endswith(".vercel.app"):
-            default_hosts.append(host)
 
-ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", ",".join(default_hosts)).split(",")
-    if host.strip()
-]
+# Include only deployment hostnames provided by Vercel.
+vercel_hosts = []
+if ON_VERCEL:
+    for variable in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_BRANCH_URL"):
+        host = os.environ.get(variable, "").strip().lower()
+        if host.endswith(".vercel.app") and host not in vercel_hosts:
+            vercel_hosts.append(host)
+
+configured_hosts = os.environ.get("DJANGO_ALLOWED_HOSTS", ",".join(default_hosts))
+ALLOWED_HOSTS = list(dict.fromkeys(
+    [host.strip() for host in configured_hosts.split(",") if host.strip()] + vercel_hosts
+))
 
 default_origins = (
     ["https://" + host for host in default_hosts if host.endswith(".vercel.app")]
     if ON_VERCEL
     else ["http://localhost:5173", "http://127.0.0.1:5173"] if DEBUG else []
 )
-CSRF_TRUSTED_ORIGINS = [
-    origin.strip()
-    for origin in os.environ.get(
-        "DJANGO_CSRF_TRUSTED_ORIGINS", ",".join(default_origins)
-    ).split(",")
-    if origin.strip()
-]
+configured_origins = os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", ",".join(default_origins))
+CSRF_TRUSTED_ORIGINS = list(dict.fromkeys(
+    [origin.strip() for origin in configured_origins.split(",") if origin.strip()]
+    + ["https://" + host for host in vercel_hosts]
+))
 
 INSTALLED_APPS = [
     "django.contrib.admin",
