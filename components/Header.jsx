@@ -2,12 +2,12 @@ import React from "react";
 import { portfolio } from "../content.js";
 
 const links = [
-  ["home", "Home", "/"],
-  ["about", "About", "/about/"],
-  ["experience", "Experience", "/experience/"],
-  ["education", "Education", "/education/"],
-  ["projects", "Projects", "/projects/"],
-  ["contact", "Contact", "/contact/"],
+  ["home", "Home", "#/"],
+  ["about", "About", "#/about"],
+  ["experience", "Experience", "#/experience"],
+  ["education", "Education", "#/education"],
+  ["projects", "Projects", "#/projects"],
+  ["contact", "Contact", "#/contact"],
 ];
 
 function Header({ currentPage, theme, onThemeChange }) {

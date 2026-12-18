@@ -18,10 +18,15 @@ const pages = {
   contact: Contact,
 };
 
+function getCurrentPage() {
+  const hashPage = window.location.hash.replace(/^#\/?/, "").split("/")[0];
+  const pathPage = window.location.pathname.split("/").filter(Boolean).pop();
+  if (window.location.hash) return Object.hasOwn(pages, hashPage) ? hashPage : "home";
+  return Object.hasOwn(pages, pathPage) ? pathPage : "home";
+}
+
 export default function App() {
-  const path = window.location.pathname.split("/").filter(Boolean)[0] || "home";
-  const currentPage = Object.hasOwn(pages, path) ? path : "home";
-  const Page = pages[currentPage];
+  const [currentPage, setCurrentPage] = useState(getCurrentPage);
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem("krish-theme") === "dark" ? "dark" : "light";
@@ -29,6 +34,15 @@ export default function App() {
       return "light";
     }
   });
+
+  useEffect(() => {
+    function onHashChange() {
+      setCurrentPage(getCurrentPage());
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -46,6 +60,7 @@ export default function App() {
     document.title = portfolio.name + " | " + title;
   }, [currentPage]);
 
+  const Page = pages[currentPage];
   return (
     <>
       <Header
@@ -55,9 +70,9 @@ export default function App() {
       />
       <main><Page /></main>
       <footer>
-          <span>{portfolio.name}</span>
-          <span>&copy; {new Date().getFullYear()} &middot; Portfolio</span>
-        </footer>
+        <span>{portfolio.name}</span>
+        <span>&copy; {new Date().getFullYear()} &middot; Portfolio</span>
+      </footer>
       <PortfolioFAQ />
     </>
   );

@@ -493,12 +493,12 @@ footer {
   body,
   a,
   button {
-    cursor: url("/cursor.svg") 5 3, auto;
+    cursor: url("./public/cursor.svg") 5 3, auto;
   }
 
   a,
   button {
-    cursor: url("/cursor.svg") 5 3, pointer;
+    cursor: url("./public/cursor.svg") 5 3, pointer;
   }
 
   input,

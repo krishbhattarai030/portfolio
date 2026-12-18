@@ -5,23 +5,37 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 PROJECT_DIR = BASE_DIR.parent
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() == "true"
+ON_VERCEL = os.environ.get("VERCEL") == "1"
+DEBUG = False if ON_VERCEL else os.environ.get("DJANGO_DEBUG", "true").lower() == "true"
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
 if not SECRET_KEY:
     if not DEBUG:
         raise RuntimeError("Set DJANGO_SECRET_KEY when DJANGO_DEBUG is false.")
     SECRET_KEY = "dev-only-" + secrets.token_urlsafe(48)
 
+default_hosts = ["localhost", "127.0.0.1", "[::1]"]
+if ON_VERCEL:
+    default_hosts.append("krishbhattarai.vercel.app")
+    for variable in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+        host = os.environ.get(variable, "").strip()
+        if host and host.endswith(".vercel.app"):
+            default_hosts.append(host)
+
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]").split(",")
+    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", ",".join(default_hosts)).split(",")
     if host.strip()
 ]
+
+default_origins = (
+    ["https://" + host for host in default_hosts if host.endswith(".vercel.app")]
+    if ON_VERCEL
+    else ["http://localhost:5173", "http://127.0.0.1:5173"] if DEBUG else []
+)
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get(
-        "DJANGO_CSRF_TRUSTED_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173" if DEBUG else "",
+        "DJANGO_CSRF_TRUSTED_ORIGINS", ",".join(default_origins)
     ).split(",")
     if origin.strip()
 ]
@@ -87,6 +101,6 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 DATA_UPLOAD_MAX_MEMORY_SIZE = 16 * 1024
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
-SECURE_SSL_REDIRECT = not DEBUG
+SECURE_SSL_REDIRECT = not DEBUG and not ON_VERCEL
 SECURE_HSTS_SECONDS = 0 if DEBUG else 31536000
 SECURE_HSTS_INCLUDE_SUBDOMAINS = not DEBUG

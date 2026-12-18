@@ -4,6 +4,7 @@ from hashlib import sha256
 from django.conf import settings
 from django.core.cache import cache
 from django.http import FileResponse, JsonResponse
+from django.shortcuts import render
 from django.middleware.csrf import get_token
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
@@ -69,6 +70,8 @@ def create_message(request):
 
 @require_GET
 def home(request):
+    if settings.ON_VERCEL:
+        return render(request, "contact/home.html")
     index = settings.PROJECT_DIR / "dist" / "index.html"
     if index.is_file():
         return FileResponse(index.open("rb"), content_type="text/html")

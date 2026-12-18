@@ -26,7 +26,7 @@ function Contact() {
         </a>
       </div>
       <SocialLinks />
-      <ContactForm />
+      {!__STATIC_HOST__ && <ContactForm />}
     </Section>
   );
 }

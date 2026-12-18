@@ -20,17 +20,17 @@ function Hero() {
             through <strong>AI and data.</strong>
           </p>
           <div className="actions">
-            <a className="button primary" href="/projects/">
+            <a className="button primary" href="#/projects">
               Explore projects <span>↗</span>
             </a>
-            <a className="button secondary" href="/contact/">
+            <a className="button secondary" href="#/contact">
               Get in touch <span>→</span>
             </a>
           </div>
           <SocialLinks />
         </div>
         <div className="visual" aria-label={"Portrait of " + portfolio.name}>
-          <img src="/profile.png" alt={portfolio.name} className="profile-photo" />
+          <img src={__PROFILE_URL__} alt={portfolio.name} className="profile-photo" />
         </div>
       </div>
     </section>
