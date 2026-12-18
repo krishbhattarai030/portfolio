@@ -1,0 +1,76 @@
+{
+  "name": "Krish Bhattarai",
+  "about": "I am Krish Bhattarai, a Computer Engineering student at Kathmandu Engineering College with a strong interest in Artificial Intelligence, Machine Learning, and Data Science. I enjoy exploring emerging technologies, working with data, developing intelligent applications, and building practical software solutions. I am passionate about learning new technologies, solving real-world problems, and continuously improving my technical skills.",
+  "interests": [
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Data Science"
+  ],
+  "experience": [],
+  "education": [
+    {
+      "title": "Bachelor's in Computer Engineering",
+      "organization": "Kathmandu Engineering College",
+      "university": "Tribhuvan University",
+      "status": "Seventh semester · Expected graduation 2027",
+      "semesterGpas": [
+        {
+          "semester": 1,
+          "gpa": "3.98"
+        },
+        {
+          "semester": 2,
+          "gpa": "3.90"
+        },
+        {
+          "semester": 3,
+          "gpa": "3.94"
+        },
+        {
+          "semester": 4,
+          "gpa": "3.86"
+        },
+        {
+          "semester": 5,
+          "gpa": "3.94"
+        }
+      ],
+      "achievement": "Topped four of the five semesters with published results."
+    },
+    {
+      "title": "+2 / Grade 12",
+      "organization": "Vishwa Niketan Secondary School",
+      "stream": "Science with Biology",
+      "board": "National Examination Board (NEB)",
+      "gpa": "3.83",
+      "year": "2023 (approx.)"
+    },
+    {
+      "title": "SEE / Class 10",
+      "organization": "Green Lawns Academy",
+      "gpa": "4.00",
+      "year": "2021 (approx.)"
+    }
+  ],
+  "projects": [],
+  "email": "krishbhattarai030@gmail.com",
+  "phone": "9813322505",
+  "socials": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/krishbhattarai030"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/itskrishing/"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/krish.bhattarai.186/"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/krish-bhattarai-8a86013a7/"
+    }
+  ]
+}
